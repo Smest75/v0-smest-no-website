@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 
 export const metadata: Metadata = {
   title: "Bærekraft – Smest Rådgivning",
@@ -22,19 +21,40 @@ export default function BaerekraftPage() {
               Ansvarlig bruk av teknologi
             </h1>
 
-            <div className="prose prose-gray max-w-none space-y-6 text-muted-foreground leading-relaxed">
-              <p className="text-lg text-foreground">
+            <div className="text-muted-foreground leading-relaxed overflow-hidden">
+              <div className="float-right ml-8 mb-4 max-w-[200px] text-center">
+                <a
+                  href="https://miljocert.no/cert/NO916849710"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block rounded-md border border-border shadow-sm hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <img
+                    src="/miljocert-sertifikat.png"
+                    alt="Miljøsertifikat fra Miljøcert for Smest AS"
+                    className="w-full rounded-md"
+                  />
+                </a>
+                <a
+                  href="/miljocert-sertifikat.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block text-xs text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                >
+                  Last ned sertifikatet (PDF)
+                </a>
+              </div>
+
+              <p className="text-lg text-foreground mb-4">
                 Når kunstig intelligens brukes riktig, kan den redusere unødvendig arbeid, gjøre arbeidsdagen enklere og frigjøre tid til det som faktisk skaper verdi.
               </p>
-              <p>
+              <p className="mb-4">
                 Samtidig vet vi at kunstig intelligens, skylagring og digitale tjenester krever energi og datakraft, og har et miljøavtrykk. Derfor ønsker vi å bruke teknologien på en ansvarlig måte, både i egen virksomhet og i arbeidet vi gjør for kundene våre.
               </p>
               <p>
                 Smest er sertifisert gjennom Miljøcert. Sertifiseringen bekrefter at vi arbeider systematisk med miljøledelse, ansvarlig ressursbruk og kontinuerlig forbedring.
               </p>
             </div>
-
-            {/* TODO: Legg til bilde av Miljøsertifikat og lenke til sertifisering når det er klart */}
           </div>
         </div>
       </section>
@@ -50,7 +70,16 @@ export default function BaerekraftPage() {
               <p>
                 Miljøpolicyen er forankret i virksomheten og beskriver prinsippene som ligger til grunn for hvordan vi arbeider med miljø, ressursbruk og ansvarlig bruk av teknologi.
               </p>
-              {/* TODO: Legg til "Les vår miljøpolicy her" med lenke til sertifikatet når det er klart */}
+              <p>
+                <a
+                  href="/miljopolicy-smest.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                >
+                  Les vår miljøpolicy her
+                </a>
+              </p>
             </div>
           </div>
         </div>
