@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-muted/30">
       <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           <div>
             <Link
               href="/"
@@ -93,22 +93,6 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-base font-semibold text-foreground mb-4">Miljøsertifisert</h3>
-            <Link href="/baerekraft" className="inline-block mb-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
-              <img src="/miljocert-logo.png" alt="Miljøcert-sertifisert" className="h-12 w-auto" />
-            </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed mb-2">
-              Smest AS er sertifisert gjennom Miljøcert. Sertifiseringen dokumenterer at virksomheten arbeider systematisk med miljøledelse, bærekraft og kontinuerlig forbedring.
-            </p>
-            <Link
-              href="/baerekraft"
-              className="text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-            >
-              Les mer om vårt miljø- og bærekraftsarbeid
-            </Link>
-          </div>
-
-          <div>
             <h3 className="text-base font-semibold text-foreground mb-4">Lenker</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
@@ -132,6 +116,17 @@ export function Footer() {
                 </a>
               </li>
             </ul>
+
+            <h3 className="text-base font-semibold text-foreground mt-8 mb-2">Smest er Miljøsertifisert</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Sertifiseringen fra Miljøcert dokumenterer at vi jobber systematisk med miljøledelse, bærekraft og kontinuerlig forbedring.{" "}
+              <Link
+                href="/baerekraft"
+                className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+              >
+                Les mer om miljø- og bærekraftsarbeidet vårt.
+              </Link>
+            </p>
           </div>
         </div>
 
