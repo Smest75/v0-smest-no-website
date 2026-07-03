@@ -5,10 +5,37 @@ import type { BlogPost } from "@/lib/blog"
 
 interface ArticleTeaserProps {
   post: BlogPost
-  variant?: "large" | "small"
+  variant?: "large" | "small" | "compact"
 }
 
 export function ArticleTeaser({ post, variant = "small" }: ArticleTeaserProps) {
+  if (variant === "compact") {
+    return (
+      <article className="group rounded-xl border border-border bg-card overflow-hidden hover:border-primary/50 transition-colors h-full flex flex-col">
+        <Link href={`/ressurser/${post.slug}`} className="block flex-1 flex flex-col p-6">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground mb-2">
+            {post.updatedAt && new Date(post.updatedAt).toLocaleDateString("nb-NO", { year: "numeric", month: "long", day: "numeric" }) !== new Date(post.date).toLocaleDateString("nb-NO", { year: "numeric", month: "long", day: "numeric" }) && (
+              <span className="flex items-center gap-1">
+                <RefreshCw className="h-3 w-3" />
+                Oppdatert {new Date(post.updatedAt).toLocaleDateString("nb-NO", { year: "numeric", month: "long", day: "numeric" })}
+              </span>
+            )}
+            <time>{new Date(post.date).toLocaleDateString("nb-NO", { year: "numeric", month: "long", day: "numeric" })}</time>
+          </div>
+          <h2 className="text-xl font-bold mt-1 mb-2 group-hover:text-primary transition-colors text-balance">
+            {post.title}
+          </h2>
+          <p className="text-muted-foreground leading-relaxed mb-4 flex-1 text-pretty text-sm">
+            {post.excerpt}
+          </p>
+          <span className="inline-flex items-center gap-2 text-sm font-medium text-primary mt-auto">
+            Les artikkelen
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </span>
+        </Link>
+      </article>
+    )
+  }
   const formattedDate = new Date(post.date).toLocaleDateString("nb-NO", {
     year: "numeric",
     month: "long",

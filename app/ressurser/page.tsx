@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
-import { getAllPosts, getFeaturedPosts, getOlderPosts } from "@/lib/blog"
+import { getFeaturedPosts, getOlderPosts } from "@/lib/blog"
 import { ArticleTeaser } from "@/components/blog/article-teaser"
-import { ArticleListItem } from "@/components/blog/article-list-item"
 
 export const metadata: Metadata = {
   title: "Ressurser – Smest Rådgivning",
@@ -12,8 +11,6 @@ export default function RessurserPage() {
   const featuredPosts = getFeaturedPosts()
   const featuredSlugs = featuredPosts.map((p) => p.slug)
   const olderPosts = getOlderPosts(featuredSlugs)
-
-  const [mainPost, ...secondaryPosts] = featuredPosts
 
   return (
     <>
@@ -26,32 +23,21 @@ export default function RessurserPage() {
             </p>
           </div>
 
-          {/* Featured Section */}
-          {mainPost && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-12 sm:mb-16">
-              {/* Large teaser */}
-              <div className="lg:col-span-1">
-                <ArticleTeaser post={mainPost} variant="large" />
-              </div>
-
-              {/* Two smaller teasers */}
-              <div className="flex flex-col gap-6">
-                {secondaryPosts.slice(0, 2).map((post) => (
-                  <ArticleTeaser key={post.slug} post={post} variant="small" />
-                ))}
-              </div>
+          {/* Full cards with images */}
+          {featuredPosts.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              {featuredPosts.map((post) => (
+                <ArticleTeaser key={post.slug} post={post} variant="small" />
+              ))}
             </div>
           )}
 
-          {/* Older articles list */}
+          {/* Compact text-only cards */}
           {olderPosts.length > 0 && (
-            <div className="border-t border-border pt-12">
-              <h2 className="text-2xl font-semibold mb-6">Tidligere artikler</h2>
-              <div className="max-w-3xl">
-                {olderPosts.map((post) => (
-                  <ArticleListItem key={post.slug} post={post} />
-                ))}
-              </div>
+            <div className="mt-6 lg:mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              {olderPosts.map((post) => (
+                <ArticleTeaser key={post.slug} post={post} variant="compact" />
+              ))}
             </div>
           )}
         </div>

@@ -62,13 +62,16 @@ export function getPostBySlug(slug: string): BlogPost | null {
 export function getFeaturedPosts(): BlogPost[] {
   const posts = getAllPosts()
   const featured = posts.filter((post) => post.featured)
-  
-  // If we have featured posts, return them; otherwise return the 3 most recent
-  if (featured.length >= 3) {
-    return featured.slice(0, 3)
+
+  if (featured.length >= 6) {
+    return featured.slice(0, 6)
   }
-  
-  return posts.slice(0, 3)
+
+  if (featured.length > 0) {
+    return featured
+  }
+
+  return posts.slice(0, 6)
 }
 
 export function getOlderPosts(excludeSlugs: string[]): BlogPost[] {
