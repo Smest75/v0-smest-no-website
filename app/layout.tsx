@@ -99,14 +99,6 @@ export default function RootLayout({
                     "@id": "https://smest.no/#organization",
                   },
                   inLanguage: "nb-NO",
-                  potentialAction: {
-                    "@type": "SearchAction",
-                    target: {
-                      "@type": "EntryPoint",
-                      urlTemplate: "https://smest.no/ressurser?q={search_term_string}",
-                    },
-                    "query-input": "required name=search_term_string",
-                  },
                 },
                 {
                   "@type": "Person",
@@ -154,7 +146,7 @@ export default function RootLayout({
                         "@type": "Offer",
                         itemOffered: {
                           "@type": "Service",
-                          name: "Extended",
+                          name: "Medium",
                           description: "Månedlig abonnement med løpende rådgivning",
                         },
                         priceSpecification: {
@@ -173,7 +165,7 @@ export default function RootLayout({
                         priceSpecification: {
                           "@type": "UnitPriceSpecification",
                           priceCurrency: "NOK",
-                          billingPeriod: "Weekly",
+                          billingPeriod: "Monthly",
                         },
                       },
                     ],

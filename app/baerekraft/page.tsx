@@ -7,8 +7,30 @@ export const metadata: Metadata = {
 }
 
 export default function BaerekraftPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://smest.no/baerekraft",
+    name: "Bærekraft og ansvarlig bruk av teknologi – Smest Rådgivning",
+    description:
+      "Smest AS er sertifisert gjennom Miljøcert og arbeider systematisk med ansvarlig bruk av teknologi, miljøledelse og kontinuerlig forbedring.",
+    url: "https://smest.no/baerekraft",
+    inLanguage: "nb-NO",
+    isPartOf: { "@id": "https://smest.no/#website" },
+    about: { "@id": "https://smest.no/#organization" },
+    mentions: {
+      "@type": "Organization",
+      name: "Miljøcert",
+      url: "https://miljocert.no",
+    },
+  }
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <section className="py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl">
