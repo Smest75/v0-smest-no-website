@@ -148,11 +148,23 @@ Full manual i `docs/brand-guidelines.md`. Kortversjon:
 | Ingen søkefunksjon | For få artikler til at det gir verdi |
 | Mørk modus ikke aktivt vedlikeholdt | CSS-tokens støtter det, men ikke testet/prioritert |
 | Ingen analytics ennå | Ikke satt opp |
-| Ingen nyhetsbrev-platform ennå | «Meld deg på»-CTA er på plass, men backend mangler |
+| MailerLite valgt som nyhetsbrevplattform | Gratis til 1 000 abonnenter, EU-basert (GDPR), eksporterbar liste. Kajabi sagt opp — dyrt uten resultater |
 
 ---
 
 ## Backlog
+
+### Nyhetsbrev via MailerLite
+**Status:** Besluttet, venter på at Martin oppretter konto på mailerlite.com.
+**Plan:**
+1. Martin oppretter konto og verifiserer smest.no som avsenderdomene (SPF/DKIM i DNS-panelet)
+2. Lag påmeldingsskjema i MailerLite
+3. Bytt ut CTA-er på nettsiden: «Meld deg på» på `/ressurser` og «Registrer deg gratis»-knappen på Basic-pakken (`/tjenester`) — begge peker i dag til `/kontakt` som quickfix etter Kajabi-oppsigelsen
+4. Innebygd skjema foretrekkes fremfor lenke til hosted side (poster direkte til MailerLite, ingen backend nødvendig)
+
+**Tilnærming (avtalt):** månedlig utsendelse, gjenbruk av Ressurser-artikler (kort personlig intro + lenke), ikke nyprodusert innhold. Verving primært via foredrag/kurs.
+
+---
 
 ### `metadataBase` — Next.js build-advarsel
 **Symptom:** `Warning: metadataBase property in metadata export is not set` ved `npm run build`.  
