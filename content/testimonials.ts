@@ -58,4 +58,15 @@ Jeg lærte konkret hvordan KI kan brukes effektivt til innsikt, analyse og samme
     company: "Stiftelsen Anker Studentboliger og Hotel",
     stars: 5,
   },
+  {
+    quote: `Takk for et skikkelig nyttig og trivelig kurs! Dere er svært dyktige!
+
+Det nyttigste for meg var at dette satte meg i gang! Det er lett å vente når det hele tiden kommer noe nytt, og enda mer nytt. Kurset kunne gjerne vært både lengre (1-dag) og til og med over flere dager/samlinger. Deres solide forståelse av det grunnleggende (og avanserte) gjorde at pedagogikken fløt som bare det. Veldig bra!
+
+Her får du lært deg det grunnleggende for å komme trygt i gang, motivasjon til å gjennomføre konkrete prosjekter og inspirasjon til å kjøre på videre.`,
+    name: "Erik Slinning",
+    role: "Kursdeltaker, Claude Code for ikke-utviklere",
+    company: "Slinning AS",
+    stars: 5,
+  },
 ]
