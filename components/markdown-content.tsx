@@ -98,6 +98,27 @@ const mdComponents = {
   strong: ({ children }: { children?: React.ReactNode }) => (
     <strong className="font-semibold">{children}</strong>
   ),
+  img: ({ src, alt }: { src?: string | Blob; alt?: string }) => {
+    if (typeof src !== "string") return null
+    if (src.endsWith(".mp4")) {
+      const base = src.replace(/\.mp4$/, "")
+      return (
+        <video
+          controls
+          playsInline
+          preload="metadata"
+          poster={`${base}-poster.webp`}
+          aria-label={alt}
+          className="w-full aspect-video rounded-xl border border-border my-6 bg-muted"
+        >
+          <source src={src} type="video/mp4" />
+          <track kind="subtitles" src={`${base}.vtt`} srcLang="nb" label="Norsk" default />
+        </video>
+      )
+    }
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={src} alt={alt ?? ""} className="rounded-xl my-6 w-full h-auto" />
+  },
   em: ({ children }: { children?: React.ReactNode }) => <em className="italic">{children}</em>,
 }
 
